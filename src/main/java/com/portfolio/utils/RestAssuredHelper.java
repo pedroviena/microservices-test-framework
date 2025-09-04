@@ -4,6 +4,8 @@ import com.portfolio.config.ConfigManager;
 import io.qameta.allure.Step;
 import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
+import io.restassured.config.HttpClientConfig;
+import io.restassured.config.RestAssuredConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
@@ -29,11 +31,16 @@ public class RestAssuredHelper {
     }
     
     private RequestSpecification createRequestSpec() {
+        RestAssuredConfig restConfig = RestAssuredConfig.config()
+                .httpClient(HttpClientConfig.httpClientConfig()
+                        .setParam("http.connection.timeout", config.getDefaultTimeout())
+                        .setParam("http.socket.timeout", config.getDefaultTimeout()));
+        
         return RestAssured.given()
                 .filter(new AllureRestAssured())
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
-                .timeout(config.getDefaultTimeout(), TimeUnit.MILLISECONDS);
+                .config(restConfig);
     }
     
     @Step("GET request para {endpoint}")
