@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  test-framework:
+    build: .
+    container_name: microservices-test-framework
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:-dev}
+      - TEST_SUITE=${TEST_SUITE:-smoke}
+      - BASE_URL=${BASE_URL:-https://jsonplaceholder.typicode.com}
+    volumes:
+      - ./target:/app/target
+      - ./logs:/app/logs
+    command: >
+      sh -c "
+        mvn clean test 
+        -Dsurefire.suiteXmlFiles=src/test/resources/testng-${TEST_SUITE:-smoke}.xml 
+        -Denvironment=${ENVIRONMENT:-dev} 
+        -Dbase.url=${BASE_URL:-https://jsonplaceholder.typicode.com} &&
+        allure generate target/allure-results --clean -o target/allure-report
+      "
+    networks:
+      - test-network
+
+  allure-server:
+    image: frankescobar/allure-docker-service
+    container_name: allure-server
+    ports:
+      - "5050:5050"
+    environment:
+      CHECK_RESULTS_EVERY_SECONDS: 3
+      KEEP_HISTORY: 25
+    volumes:
+      - ./target/allure-results:/app/allure-results
+      - ./target/allure-reports:/app/default-reports
+    networks:
+      - test-network
+
+networks:
+  test-network:
+    driver: bridge

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="SmokeTestSuite" parallel="methods" thread-count="3">
+    <test name="SmokeTests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.portfolio.tests.UserServiceTest">
+                <methods>
+                    <include name="testGetUserById"/>
+                    <include name="testGetAllUsers"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

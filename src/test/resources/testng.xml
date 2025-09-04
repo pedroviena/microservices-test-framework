@@ -1,0 +1,26 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="MicroservicesTestSuite" parallel="methods" thread-count="3">
+    
+    <listeners>
+        <listener class-name="com.portfolio.listeners.AllureTestListener"/>
+    </listeners>
+    
+    <test name="UserServiceTests">
+        <classes>
+            <class name="com.portfolio.tests.UserServiceTest"/>
+        </classes>
+    </test>
+    
+    <test name="PostServiceTests">
+        <classes>
+            <class name="com.portfolio.tests.PostServiceTest"/>
+        </classes>
+    </test>
+    
+    <test name="CommentServiceTests">
+        <classes>
+            <class name="com.portfolio.tests.CommentServiceTest"/>
+        </classes>
+    </test>
+    
+</suite>

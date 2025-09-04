@@ -1,0 +1,27 @@
+[
+  {
+    "name": "API Connection Issues",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*Connection.*"
+  },
+  {
+    "name": "Timeout Issues",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*timeout.*"
+  },
+  {
+    "name": "Authentication Failures",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*401.*|.*403.*|.*Unauthorized.*"
+  },
+  {
+    "name": "Server Errors",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*5[0-9][0-9].*"
+  },
+  {
+    "name": "Schema Validation Failures",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*schema.*validation.*"
+  }
+]
